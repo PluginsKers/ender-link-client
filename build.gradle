@@ -23,6 +23,12 @@ stonecutter.replacements {
         replace('lambda$initButton$0', 'method_64513')
     }
     string(remapped) { replace('PayloadTypeRegistry.serverboundPlay()', 'PayloadTypeRegistry.playC2S()') }
+    string(stonecutter.eval(minecraftVersion, '<26.4')) {
+        replace('client.gui.GuiPipeline', 'client.renderer.RenderPipelines')
+        replace('GuiPipeline.TEXTURED', 'RenderPipelines.GUI_TEXTURED')
+        replace('isHighlighted()', 'isHoveredOrFocused()')
+        replace(' graphics) {', ' graphics, int mouseX, int mouseY, float delta) {')
+    }
 }
 
 loom {
@@ -43,9 +49,9 @@ dependencies {
 }
 
 tasks.withType(ProcessResources).configureEach {
-    inputs.properties(version: project.version, minecraft: minecraftVersion, java: javaVersion)
+    inputs.properties(version: project.version, minecraft: minecraftVersion, java: javaVersion, loader: loader_version)
     filesMatching('fabric.mod.json') {
-        expand(version: project.version, minecraft: minecraftVersion, java: javaVersion)
+        expand(version: project.version, minecraft: minecraftVersion, java: javaVersion, loader: loader_version)
     }
     filesMatching('*.mixins.json') { expand(java: javaVersion) }
 }

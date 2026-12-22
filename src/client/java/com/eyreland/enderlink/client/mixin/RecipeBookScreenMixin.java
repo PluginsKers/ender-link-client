@@ -18,8 +18,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractRecipeBookScreen.class)
 public abstract class RecipeBookScreenMixin extends Screen {
-    @Shadow @Final public RecipeBookComponent<?> recipeBookComponent;
+    @Shadow @Final private RecipeBookComponent<?> recipeBookComponent;
     @Shadow protected abstract ScreenPosition getRecipeBookButtonPosition();
+    //? if >=26.4
+    @Shadow protected abstract int getRecipeBookButtonTabOrderGroup();
     @Unique private EnderChestButton enderlink$button;
 
     protected RecipeBookScreenMixin(Component title) { super(title); }
@@ -35,6 +37,8 @@ public abstract class RecipeBookScreenMixin extends Screen {
     private void enderlink$init(CallbackInfo ci) {
         if ((Object) this instanceof InventoryScreen) {
             enderlink$button = addRenderableWidget(new EnderChestButton());
+            //? if >=26.4
+            enderlink$button.setTabOrderGroup(getRecipeBookButtonTabOrderGroup());
             enderlink$update();
         }
     }
@@ -49,7 +53,6 @@ public abstract class RecipeBookScreenMixin extends Screen {
         if (enderlink$button == null) return;
         var position = getRecipeBookButtonPosition();
         enderlink$button.setPosition(position.x(), position.y());
-        enderlink$button.visible = !(width < 379 && recipeBookComponent.isVisible());
-        enderlink$button.updateState();
+        enderlink$button.updateState(!(width < 379 && recipeBookComponent.isVisible()));
     }
 }

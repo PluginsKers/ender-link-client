@@ -3,10 +3,10 @@ package com.eyreland.enderlink.client;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
@@ -26,7 +26,8 @@ public final class EnderChestButton extends Button {
         }, DEFAULT_NARRATION);
     }
 
-    public void updateState() {
+    public void updateState(boolean visible) {
+        this.visible = visible;
         var client = Minecraft.getInstance();
         boolean supported = client.getConnection() != null && ClientPlayNetworking.canSend(OpenEnderChest.TYPE);
         active = supported && client.player != null && client.player.isAlive()
@@ -35,10 +36,10 @@ public final class EnderChestButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         var background = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.GUI)
-            .getSprite(RecipeBookComponent.RECIPE_BUTTON_SPRITES.get(active, active && isHoveredOrFocused()));
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, background, getX(), getY(), width, height);
+            .getSprite(RecipeBookComponent.RECIPE_BUTTON_SPRITES.get(active, active && isHighlighted()));
+        graphics.blitSprite(GuiPipeline.TEXTURED, background, getX(), getY(), width, height);
         // Cover the baked-in book with the sprite's blank fill before drawing the chest.
         graphics.blit(background.atlasLocation(), getX() + 2, getY() + 2, getX() + 18, getY() + 16,
             background.getU(2 / 20f), background.getU(3 / 20f), background.getV(2 / 18f), background.getV(3 / 18f));

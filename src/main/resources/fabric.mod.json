@@ -15,7 +15,7 @@
   "entrypoints": { "client": ["com.eyreland.enderlink.client.EnderLinkClient"] },
   "mixins": ["ender-link.client.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.19.5",
+    "fabricloader": ">=${loader}",
     "minecraft": "${minecraft}",
     "java": ">=${java}",
     "fabric-api": "*"
