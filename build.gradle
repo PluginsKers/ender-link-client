@@ -1,6 +1,6 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.16.3' apply false
-    id 'net.fabricmc.fabric-loom-remap' version '1.16.3' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.19.7' apply false
 }
 
 def remapped = stonecutter.eval(stonecutter.current.version, '<26.1')
