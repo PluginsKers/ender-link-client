@@ -14,7 +14,7 @@ The button matches the vanilla recipe book. It is disabled while carrying an ite
 
 ## Installation
 
-Supports Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, and 26.3. Requires Fabric Loader 0.19.5 or newer and Fabric API.
+Supports Minecraft 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, and 26.4.1. Requires Fabric Loader 0.19.5 or newer (0.20.1 or newer for 26.4 and 26.4.1) and Fabric API.
 Download the jar matching your Minecraft version from [Releases](https://github.com/PluginsKers/ender-link-client/releases) and place it in your client's `mods` folder. Use Java 21 for 1.21.11 and Java 25 for 26.x.
 
 ## Building
